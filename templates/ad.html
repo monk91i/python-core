@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ ad.title }} — Доска объявлений{% endblock %}
+{% block content %}
+<h2>{{ ad.title }}</h2>
+<p>{{ ad.description }}</p>
+<p>Цена: {{ '%.2f'|format(ad.price) }}</p>
+<p>Категория: {{ ad.category.name if ad.category else 'Без категории' }}</p>
+<p>Автор: {{ ad.author.username if ad.author else 'Не указан' }}</p>
+{% if ad.photo %}
+    <p>Фото: {{ ad.photo }}</p>
+{% else %}
+    <p>Фото не добавлено.</p>
+{% endif %}
+{% if current_user and current_user.id == ad.user_id %}
+    <a href="{{ url_for('edit_ad', ad_id=ad.id) }}">Редактировать</a>
+    <form action="{{ url_for('delete_ad', ad_id=ad.id) }}" method="post">
+        <button type="submit">Удалить</button>
+    </form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Регистрация</h2>
+<form method="post">
+    <label for="username">Логин</label>
+    <input id="username" name="username" maxlength="80" required value="{{ request.form.get('username', '') }}">
+    <label for="password">Пароль (не меньше 6 символов)</label>
+    <input id="password" name="password" type="password" minlength="6" required>
+    <label for="password_repeat">Повтор пароля</label>
+    <input id="password_repeat" name="password_repeat" type="password" minlength="6" required>
+    <button type="submit">Зарегистрироваться</button>
+</form>
+{% endblock %}

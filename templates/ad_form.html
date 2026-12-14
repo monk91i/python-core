@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ 'Редактирование объявления' if ad else 'Новое объявление' }}</h2>
+{% if categories %}
+<form method="post" enctype="multipart/form-data">
+    <label for="title">Заголовок</label>
+    <input id="title" name="title" minlength="3" maxlength="120" required
+           value="{{ request.form.get('title', ad.title if ad else '') }}">
+    <label for="description">Описание</label>
+    <textarea id="description" name="description" rows="5" required>{{ request.form.get('description', ad.description if ad else '') }}</textarea>
+    <label for="price">Цена</label>
+    <input id="price" name="price" type="number" min="0" step="0.01" required
+           value="{{ request.form.get('price', ad.price if ad else '') }}">
+    <label for="category_id">Категория</label>
+    <select id="category_id" name="category_id" required>
+        {% for category in categories %}
+            <option value="{{ category.id }}"
+                {% if request.form.get('category_id', ad.category_id if ad else '')|string == category.id|string %}selected{% endif %}>{{ category.name }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Сохранить</button>
+</form>
+{% else %}
+<p>Категорий пока нет. Сначала нужно добавить категории скриптом seed.py.</p>
+{% endif %}
+{% endblock %}
